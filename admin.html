@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Edit portfolio</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="admin">
+  <a class="skip-link" href="#editor">Skip to editor</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Portfolio editor</span>
+      <div class="toolbar">
+        <a class="btn btn-ghost" href="index.html?draft=1" target="_blank" id="preview">Preview draft</a>
+        <button class="btn btn-ghost" id="download" type="button">Download content.json</button>
+        <button class="btn btn-primary" id="save" type="button">Save to GitHub</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap admin-main">
+    <p id="status" role="status" aria-live="polite" class="status"></p>
+
+    <details class="settings" id="settings">
+      <summary>GitHub connection</summary>
+      <p>Saving publishes your edits to the live site. Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> with access to this one repository only and <em>Contents: Read and write</em>. The token is kept in this browser tab only and is forgotten when you close it.</p>
+      <div class="grid3">
+        <label>Owner (GitHub username) <input id="gh-owner" autocomplete="off"></label>
+        <label>Repository <input id="gh-repo" autocomplete="off"></label>
+        <label>Branch <input id="gh-branch" value="main" autocomplete="off"></label>
+      </div>
+      <label>Token <input id="gh-token" type="password" autocomplete="off" spellcheck="false"></label>
+      <button class="btn btn-ghost" id="gh-load" type="button">Load latest from GitHub</button>
+    </details>
+
+    <nav class="tabs" aria-label="Sections" id="tabs"></nav>
+    <form id="editor" tabindex="-1" autocomplete="off" novalidate></form>
+  </main>
+</body>
+</html>

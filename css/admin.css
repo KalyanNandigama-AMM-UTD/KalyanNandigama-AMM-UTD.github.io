@@ -1,0 +1,46 @@
+.admin .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin .toolbar .btn-ghost { border-color: #fff; }
+.admin-main { padding-block: 1.5rem 4rem; }
+.status { min-height: 1.6em; margin: 0 0 .5rem; font-weight: 600; color: var(--green); }
+.status[data-kind="error"] { color: #b91c1c; }
+.status[data-kind="warn"] { color: var(--orange); }
+.settings { border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: 1rem; background: var(--green-50); }
+.settings summary { cursor: pointer; font-weight: 700; color: var(--green); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; }
+.settings label { display: block; margin: .5rem 0; font-weight: 600; }
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 3px solid var(--green); margin: 1rem 0 1.5rem; }
+.tabs button { font: inherit; font-weight: 600; padding: .55rem 1rem; border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0; background: #fff; color: var(--green); cursor: pointer; }
+.tabs button[aria-current="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.section-head h1 { margin: 0 0 1rem; }
+.field { display: block; margin: .6rem 0; }
+.field > span:first-child, .field > label:first-child { display: block; font-weight: 600; font-size: .92rem; color: var(--ink); margin-bottom: .2rem; }
+.field.grow { flex: 1; margin: 0; }
+.field.grow > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+input, textarea { width: 100%; font: inherit; font-size: 1rem; padding: .5rem .65rem; border: 1px solid #6b7280; border-radius: 6px; background: #fff; color: var(--ink); }
+input:focus, textarea:focus { border-color: var(--green); }
+textarea { resize: vertical; line-height: 1.5; }
+.row { display: flex; gap: .5rem; align-items: center; }
+.row input { flex: 1; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem 1rem 1rem; margin: 1rem 0; }
+legend { font-weight: 700; color: var(--green); padding: 0 .35rem; }
+.list > ol { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .5rem; }
+.simple-list li { display: flex; gap: .5rem; align-items: center; }
+.obj-list > li > details { border: 1px solid var(--line); border-left: 4px solid var(--orange-bright); border-radius: 8px; padding: .5rem .9rem; background: #fff; position: relative; }
+.obj-list summary { cursor: pointer; font-weight: 600; color: var(--green); padding-right: 7.5rem; }
+.obj-list details .item-ctl { position: absolute; top: .35rem; right: .5rem; }
+.obj-list fieldset.group { border: none; padding: 0; margin: 0; }
+.item-ctl { display: flex; gap: .25rem; }
+.icon { width: 2.1rem; height: 2.1rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; font-size: 1rem; color: var(--green); }
+.icon:disabled { opacity: .35; cursor: default; }
+.icon.danger { color: #b91c1c; }
+.btn.small { padding: .35rem .75rem; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+.image-row { display: grid; grid-template-columns: 180px 1fr; gap: 1rem; align-items: start; }
+.thumb { aspect-ratio: 4 / 3; border: 2px dashed #cbd5d0; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .85rem; color: var(--muted); overflow: hidden; padding: .25rem; }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 640px) { .image-row { grid-template-columns: 1fr; } }
+.admin .toolbar .btn-primary { background: var(--orange); border-color: var(--orange); }
+.admin .toolbar .btn-primary:hover { background: #9a3412; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.upload:focus-within { outline: 3px solid var(--orange-bright); outline-offset: 2px; }
