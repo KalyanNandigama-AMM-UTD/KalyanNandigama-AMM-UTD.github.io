@@ -263,14 +263,19 @@
         ],
         "images": [
           {
-            "src": "",
-            "alt": "Selectively rescanned Ti-6Al-4V sample",
-            "caption": "Rescanned part"
+            "src": "images/rescan/ti64-rescanned-parts.jpg",
+            "alt": "Build plate with an array of selectively rescanned Ti-6Al-4V cubes, each engraved with its sample label",
+            "caption": "Selectively rescanned Ti-6Al-4V samples (Nandigama et al., JMMP 2026)"
           },
           {
-            "src": "",
-            "alt": "EBSD map of a rescanned region",
-            "caption": "EBSD of rescanned region"
+            "src": "images/rescan/ebsd-rescan-design-1.jpg",
+            "alt": "Rescan design with red lattice regions rescanned every 2 layers, and an EBSD inverse pole figure map across the boundary between non-rescanned and rescanned regions",
+            "caption": "EBSD across the rescan boundary: rescan every 2 layers (IL3060)"
+          },
+          {
+            "src": "images/rescan/ebsd-rescan-design-2.jpg",
+            "alt": "Rescan design with green lattice regions rescanned every 3 layers, and an EBSD inverse pole figure map showing coarser columnar grains in the rescanned region",
+            "caption": "EBSD across the rescan boundary: rescan every 3 layers (IL3090)"
           },
           {
             "src": "images/sim/rescan-in718-peak-temperature.jpg",
@@ -299,12 +304,6 @@
           "Isopleths for dissimilar-alloy mixtures"
         ],
         "images": [
-          {
-            "src": "images/sim/micress-murphy-grain-growth.mp4",
-            "poster": "images/sim/micress-murphy-grain-growth-poster.jpg",
-            "alt": "Animation: MICRESS phase-field simulation of equiaxed grain growth in Al-20wt%Cu, reproducing the Murphy et al. 2016 solidification experiment",
-            "caption": "Equiaxed grain growth, Al-20Cu (Murphy et al. 2016 case)"
-          },
           {
             "src": "images/sim/micress-equiaxed-dendrites.mp4",
             "poster": "images/sim/micress-equiaxed-dendrites-poster.jpg",
