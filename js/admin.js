@@ -9,7 +9,7 @@ const RAW_KEY = 'portfolio-draft-raw';
 
 const SECTIONS = [
   ['profile', 'Home & profile'], ['background', 'Background'], ['qualifications', 'Qualifications'],
-  ['research', 'Research'], ['publications', 'Publications'], ['skills', 'Skills'], ['contact', 'Contact'],
+  ['research', 'Research'], ['publications', 'Publications'], ['coreSkills', 'Core expertise'], ['skills', 'Skills'], ['contact', 'Contact'],
 ];
 
 // Templates for new list items, by list name.
@@ -19,10 +19,12 @@ const TEMPLATES = {
   projects: { id: '', title: 'New project', tags: [], summary: '', role: '', highlights: [], images: [{ src: '', alt: '', caption: '' }] },
   images: { src: '', alt: '', caption: '' },
   publications: { type: 'Journal', year: new Date().getFullYear(), authors: '', title: '', venue: '', doi: '', url: '' },
+  coreSkills: { title: 'New strength', text: '' },
   skills: { group: 'New group', items: [''] },
 };
 
 const LABELS = {
+  seconds: 'Seconds per slide',
   src: 'Image file', alt: 'Image description (read aloud to screen-reader users)', caption: 'Caption',
   cv: 'CV (PDF link or upload)', doi: 'DOI (e.g. 10.1007/…)', url: 'Link (optional, overrides DOI)',
   id: 'Short id (used in links, e.g. fgm)', status: 'Status badge', fullName: 'Full legal name (footer)',
@@ -126,7 +128,7 @@ function render() {
   renderTabs();
   const val = state[current];
   const label = SECTIONS.find(([k]) => k === current)[1];
-  const route = ROUTES.find((r) => current === r.id) ? current : 'home';
+  const route = current === 'coreSkills' ? 'skills' : ROUTES.find((r) => current === r.id) ? current : 'home';
   $('#editor').innerHTML = `<div class="section-head"><h1>${label}</h1><a href="index.html?draft=1#${route}" target="_blank">Preview this page ↗</a></div>
     ${Array.isArray(val) ? renderList(current, val, [current]) : Object.keys(val || {}).map((k) => renderValue(k, val[k], [current, k])).join('')}`;
 }

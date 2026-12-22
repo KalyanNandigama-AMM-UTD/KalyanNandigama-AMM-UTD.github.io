@@ -91,3 +91,43 @@ test('research gallery and background photo render', () => {
   assert.match(renderPage('research', c), /From the printer[\s\S]*images\/prints\/a\.jpg/);
   assert.match(renderPage('background', c), /class="prose with-photo"[\s\S]*alt="At the printer"/);
 });
+
+test('carousel shows one slide first and skips empty slots', () => {
+  const c = structuredClone(content);
+  c.research.carousel = { seconds: 10, images: [{ src: 'a.mp4', poster: 'a.jpg', alt: 'A' }, { src: '', alt: 'none' }, { src: 'b.jpg', alt: 'B', caption: 'Bee' }] };
+  const html = renderPage('research', c);
+  assert.equal(html.match(/class="slide"/g).length, 2);
+  assert.equal(html.match(/aria-label="\d of 2" hidden/g).length, 1);
+  assert.match(html, /data-seconds="10"/);
+  delete c.research.carousel;
+  assert.ok(!renderPage('research', c).includes('data-carousel'));
+});
+
+test('project navigation uses pictures, with the still for videos', () => {
+  const c = structuredClone(content);
+  c.research.projects = [{ id: 'v', title: 'V', images: [{ src: '', alt: 'x' }, { src: 'a.mp4', poster: 'a.jpg' }] }];
+  assert.match(renderPage('research', c), /<a href="#research\/v"><img src="a\.jpg" alt="">/);
+});
+
+test('carousel index wraps both ways', async () => {
+  const { nextIndex } = await import('../js/carousel.js');
+  assert.equal(nextIndex(2, 1, 3), 0);
+  assert.equal(nextIndex(0, -1, 3), 2);
+});
+
+test('every seeded skill heading has its own icon, unknown ones fall back', async () => {
+  const { iconName } = await import('../js/icons.js');
+  const names = content.skills.map((s) => iconName(s.group));
+  assert.equal(new Set(names).size, names.length);
+  assert.ok(!names.includes('star'));
+  assert.equal(iconName('Languages'), 'star');
+});
+
+test('home page text avoids first person', () => {
+  assert.ok(!/\b(I|my|My|we|We|our|Our)\b/.test(renderPage('home', content).replace(/<[^>]+>/g, ' ')));
+});
+
+test('all local media in content exist', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const [, f] of JSON.stringify(content).matchAll(/"(images\/[^"]+)"/g)) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
+});

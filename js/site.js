@@ -1,5 +1,6 @@
 import { ROUTES, renderPage } from './render.js';
 import { resolveRoute } from './route.js';
+import { startCarousel } from './carousel.js';
 
 const DRAFT_KEY = 'portfolio-draft';
 let content = null;
@@ -23,6 +24,7 @@ function show(first = false) {
   const main = document.getElementById('main');
   if (location.hash === '#main' && main.dataset.page) return; // skip link
   const { page, anchor } = resolveRoute(location.hash);
+  stopCarousel();
   main.innerHTML = renderPage(page, content);
   main.dataset.page = page;
   buildNav(page);
@@ -31,6 +33,7 @@ function show(first = false) {
   document.title = page === 'home' ? `${name} · Additive Manufacturing Research` : `${label} · ${name}`;
   closeNav();
   startVideos(main);
+  stopCarousel = startCarousel(main, { reduceMotion: reduceMotion.matches });
   const target = anchor && document.getElementById(`project-${anchor}`);
   if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'start' }); }
   else if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
@@ -39,9 +42,10 @@ function show(first = false) {
 // Animations play only while visible, and never on their own for people who ask for reduced motion.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let videoObserver;
+let stopCarousel = () => {};
 function startVideos(root) {
   videoObserver?.disconnect();
-  const vids = root.querySelectorAll('video');
+  const vids = root.querySelectorAll('video:not(.carousel video)');
   if (!vids.length) return;
   vids.forEach((v) => { v.preload = 'metadata'; });
   if (reduceMotion.matches || !('IntersectionObserver' in window)) return;

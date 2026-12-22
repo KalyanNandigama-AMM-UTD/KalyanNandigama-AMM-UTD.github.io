@@ -6,7 +6,7 @@
     "affiliation": "The University of Texas at Dallas",
     "location": "Richardson, Texas, USA",
     "tagline": "Laser powder bed fusion: one metal layer at a time.",
-    "summary": "I am a doctoral candidate in Mechanical Engineering at UT Dallas, conducting research under Dr. Golden Kumar with a specialization in laser powder bed fusion (LPBF) of single and multi-material metallic components. My work centers on developing integrated computational and experimental workflows for LPBF. I bring expertise in the fabrication and advanced characterization of metallic parts utilizing optical microscopy, SEM, EBSD, EDS, XRD, as well as corrosion and mechanical testing. Additionally, I specialize in modeling melt pool dynamics, compositional mixing, and solidification microstructures using CFD, CALPHAD, and phase-field tools. I am actively seeking a postdoctoral position in additive manufacturing, process modeling, or alloy design.",
+    "summary": "Doctoral candidate in Mechanical Engineering at UT Dallas, working in Prof. Golden Kumar's group on laser powder bed fusion (LPBF) of single- and multi-material metallic components. The work integrates experiments and computation: parts are fabricated and characterized by optical microscopy, SEM, EBSD, EDS, XRD, and corrosion and mechanical testing, while melt-pool dynamics, compositional mixing and solidification microstructures are modeled with CFD, CALPHAD and phase-field tools. Currently seeking a postdoctoral position in additive manufacturing, process modeling or alloy design.",
     "status": "Open to postdoctoral positions, 2027",
     "photo": {
       "src": "images/profile/portrait.jpg",
@@ -43,9 +43,9 @@
       "caption": "SLM 125 HL printer, AMM Lab, UT Dallas"
     },
     "paragraphs": [
-      "I trained as a mechanical engineer (B.Tech., JNTU Hyderabad) and worked as a Graduate Engineer Trainee at AXISCADES (Bengaluru, India), carrying out quality engineering and FEA of repaired Airbus A319-family wing structures.",
-      "At UT Dallas (M.S. 2026, Ph.D. expected 2027) I joined the Advanced Materials & Manufacturing Lab under Prof. Golden Kumar. My research began with experimental LPBF of IN718, Ti-6Al-4V and 316L, then grew into multi-material and functionally graded printing, and into physics-based simulation of the process.",
-      "Today I combine both sides: I fabricate and characterize parts on an SLM 125 HL system, where I developed an automated multi-material powder delivery, and calibrate high-fidelity melt-pool simulations against my own measurements."
+      "After graduating with a Bachelor of Technology in Mechanical Engineering from JNTU Hyderabad, I began my professional career as a Graduate Engineer Trainee at AXISCADES Technologies in Bengaluru, India, performing quality engineering and finite element analysis (FEA) of repaired wing structures for the Airbus A319 aircraft family.",
+      "Graduate study at UT Dallas (M.S. 2026, Ph.D. expected 2027) has been carried out in the Advanced Materials & Manufacturing Lab under Prof. Golden Kumar. The research began with experimental LPBF of IN718, Ti-6Al-4V and 316L, and has since expanded to multi-material and functionally graded printing and to physics-based simulation of the process.",
+      "Current work combines both sides: parts are fabricated and characterized on an SLM 125 HL system equipped with an automated multi-material powder delivery system developed during the Ph.D., and the resulting measurements are used to calibrate high-fidelity melt-pool simulations."
     ],
     "experience": [
       {
@@ -79,7 +79,7 @@
         "school": "The University of Texas at Dallas",
         "place": "Richardson, TX",
         "dates": "Aug 2023 – May 2027 (expected)",
-        "note": "Advisor: Prof. Golden Kumar. Multi-material laser powder bed fusion: experiments, CFD, CALPHAD and phase-field modeling."
+        "note": "Dissertation research: Understanding the Process–Structure–Property Relationship in Multi-Material LPBF Components through Experimental and Numerical Methods"
       },
       {
         "degree": "Master of Science in Mechanical Engineering",
@@ -115,12 +115,62 @@
       "Graduate Teaching Assistant (Aug 2024 - May 2025), The University of Texas at Dallas."
     ],
     "presentations": [
-      "Solid Freeform Fabrication (SFF) Symposium, Austin, TX",
-      "CAAAM Workshop, representing UT Dallas"
+      "“Effect of laser power on single-edge notched bending samples of IN718 fabricated by LPBF,” Solid Freeform Fabrication (SFF) Symposium, 2024 (co-author; presented by Bharath Bhushan Ravichander)",
+      "CAAAM Annual Workshop, University of North Texas, 2026"
     ]
   },
   "research": {
-    "intro": "My research asks how process parameters, powder composition and scan strategy set the melt pool, the local chemistry and the final microstructure of laser powder bed fusion parts, and how simulation can predict them before printing.",
+    "intro": "This research examines how process parameters, powder composition and scan strategy set the melt pool, the local chemistry and the final microstructure of laser powder bed fusion parts, and how simulation can predict them before printing.",
+    "carousel": {
+      "seconds": 10,
+      "images": [
+        {
+          "src": "images/sim/lpbf-in718-meltpool-powderbed.mp4",
+          "poster": "images/sim/lpbf-in718-meltpool-powderbed-poster.jpg",
+          "alt": "Animation: 3D view of the laser track melting an IN718 DEM powder bed, coloured by temperature",
+          "caption": "3D laser track on an IN718 powder bed"
+        },
+        {
+          "src": "images/prints/lattice-cube-array.jpg",
+          "alt": "Build plate covered with a grid of small lattice cubes",
+          "caption": "26 types of lattice cubes in Ti-6Al-4V"
+        },
+        {
+          "src": "images/sim/mm-in718-cocrmo-3d-track.mp4",
+          "poster": "images/sim/mm-in718-cocrmo-3d-track-poster.jpg",
+          "alt": "Animation: 3D laser track through a side-by-side IN718 and CoCrMo powder bed; liquid coloured by temperature, solid coloured by IN718 fraction (blue IN718, orange CoCrMo)",
+          "caption": "3D laser track across IN718 | CoCrMo (200 W / 900 mm/s)"
+        },
+        {
+          "src": "images/prints/mixed-build.jpg",
+          "alt": "Functionally graded IN718-CoCrMo build",
+          "caption": "FGM Build of IN718-CoCrMo structures"
+        },
+        {
+          "src": "images/sim/lpbf-in718-keyhole-vapour.mp4",
+          "poster": "images/sim/lpbf-in718-keyhole-vapour-poster.jpg",
+          "alt": "Animation: section through an IN718 keyhole melt pool at 285 W and 960 mm/s showing temperature, the metal vapour plume and flow arrows",
+          "caption": "Keyhole and vapour plume (AM-Bench, 285 W / 960 mm/s)"
+        },
+        {
+          "src": "images/sim/fgm-blend-bed-spreading.mp4",
+          "poster": "images/sim/fgm-blend-bed-spreading-poster.jpg",
+          "alt": "Animation: premixed powder of 80 wt% CoCrMo and 20 wt% IN718 spread by a V-blade recoater, particles coloured by alloy",
+          "caption": "Spreading a premixed IN718/CoCrMo blend (DEM)"
+        },
+        {
+          "src": "images/prints/cones-and-bars.jpg",
+          "alt": "Build plate with two large cones and several small tensile bars",
+          "caption": "Bimetallic Cones and Tensile specimens of Ti-6Al-4V / CP-Ti"
+        },
+        {
+          "src": "images/sim/micress-equiaxed-dendrites.mp4",
+          "poster": "images/sim/micress-equiaxed-dendrites-poster.jpg",
+          "alt": "Animation: phase-field simulation of equiaxed dendrites growing from nuclei in an undercooled melt",
+          "caption": "Equiaxed dendrite growth (MICRESS)"
+        }
+      ]
+    },
     "projects": [
       {
         "id": "LPBF",
@@ -130,7 +180,7 @@
           "CFD",
           "Calibration"
         ],
-        "summary": "A unified workflow of DEM-CFD coupled Meltpool simulation, calibrated against the NIST AM-Bench single-track data and inhouse fabricated samples across alloys (SS316L, IN718, CoCrMo, Ti64, Ti-Cp).",
+        "summary": "A unified DEM–CFD workflow for melt-pool simulation, calibrated against NIST AM-Bench single-track data and samples fabricated in-house across several alloys (SS316L, IN718, CoCrMo, Ti-6Al-4V, CP-Ti).",
         "role": "Printed and sectioned calibration cubes, measured melt-pool depth and width, built the DEM-to-CFD workflow and calibrated laser absorption and surface-tension parameters on HPC clusters.",
         "highlights": [
           "12 calibration cubes: mean depth error 16 %, width error 13 %",
@@ -177,7 +227,7 @@
           "Machine development",
           "CFD + CALPHAD"
         ],
-        "summary": "I developed an automated powder delivery and removal system for a commercial SLM 125 HL printer, fabricated Multi-material LPBF and FGM components across systems (IN718-SS316L, IN718-CoCrMo, Ti-Cp-Ti64). In order to reduce the dependency on fabrication I integrated a DEM-CFD workflow to simulate the melting and mixing of alloys in melt pools.",
+        "summary": "An automated powder delivery and removal system, developed for a commercial SLM 125 HL printer, enables multi-material and functionally graded components across several alloy systems (IN718–SS316L, IN718–CoCrMo, CP-Ti–Ti-6Al-4V). A coupled DEM–CFD workflow simulates how the alloys melt and mix in the melt pool, reducing the number of trial builds needed.",
         "role": "Designed the multi-material powder delivery hardware, printed and characterized multi-material parts (SEM, EDS, EBSD), and built the two-powder DEM and multi-material CFD cases.",
         "highlights": [
           "Custom powder dispenser + vacuum on SLM 125 HL",
@@ -210,7 +260,7 @@
           "Experiment",
           "Simulation"
         ],
-        "summary": "Graded IN718–CoCrMo builds printed from premixed powder blends. I study how melt-pool size, fused-zone composition and microstructure change along the gradient, and compare them with blended-powder simulations.",
+        "summary": "Graded IN718–CoCrMo builds printed from premixed powder blends. Changes in melt-pool size, fused-zone composition and microstructure along the gradient are measured and compared with blended-powder simulations.",
         "role": "Printed graded builds, measured melt pools across blend levels and scan speeds, and ran premixed-powder CFD cases.",
         "highlights": [
           "Six blend levels across four scan speeds",
@@ -254,7 +304,7 @@
           "Published",
           "CFD"
         ],
-        "summary": "Re-melting selected regions with a second laser pass to tailor microstructure site by site. My Ti-6Al-4V work showed how rescanning parameters and scan strategy change microstructure, corrosion and properties; I am now simulating single-scan vs rescan thermal histories.",
+        "summary": "Re-melting selected regions with a second laser pass to tailor microstructure site by site. Published Ti-6Al-4V results show how rescanning parameters and scan strategy change microstructure, corrosion and properties; ongoing simulations compare single-scan and rescan thermal histories.",
         "role": "Designed and printed rescanned parts, characterized them (EBSD, XRD, potentiodynamic corrosion), and model the rescan thermal cycle with CFD.",
         "highlights": [
           "Two first-author papers (2026)",
@@ -350,7 +400,7 @@
     },
     "gallery": {
       "title": "From the printer",
-      "intro": "Parts I have printed by laser powder bed fusion on the SLM 125 HL. Click a photo to see it full size.",
+      "intro": "Parts printed by laser powder bed fusion on the SLM 125 HL. Click a photo to see it full size.",
       "images": [
         {
           "src": "images/prints/lattice-cube-array.jpg",
@@ -445,6 +495,24 @@
       "url": ""
     }
   ],
+  "coreSkills": [
+    {
+      "title": "Laser powder bed fusion",
+      "text": "Single- and multi-material printing on the SLM 125 HL, including custom powder delivery hardware and process-parameter development."
+    },
+    {
+      "title": "Melt-pool CFD",
+      "text": "OpenFOAM / laserbeamFoam simulations on DEM powder beds, calibrated against measured melt pools and run on HPC clusters."
+    },
+    {
+      "title": "CALPHAD & phase-field modeling",
+      "text": "pycalphad property tables coupled to CFD, and MICRESS simulation of solidification microstructure."
+    },
+    {
+      "title": "Microstructure characterization",
+      "text": "EBSD, SEM, EDS and XRD, linked to mechanical and corrosion testing."
+    }
+  ],
   "skills": [
     {
       "group": "Additive manufacturing",
@@ -452,22 +520,7 @@
         "SLM 125 HL LPBF printer operation",
         "Multi-material powder delivery design",
         "Process-parameter development",
-        "In-Situ microstructural control using selective rescanning "
-      ]
-    },
-    {
-      "group": "Characterization",
-      "items": [
-        "SEM",
-        "EBSD",
-        "EDS",
-        "FIB",
-        "XRD",
-        "BSE",
-        "Corrosion testing (Gamry potentiostat)",
-        "Mechanical testing",
-        "Microhardness",
-        "Optical microscopy"
+        "In-situ microstructure control by selective rescanning"
       ]
     },
     {
@@ -483,17 +536,32 @@
       ]
     },
     {
+      "group": "Characterization",
+      "items": [
+        "EBSD",
+        "SEM",
+        "EDS",
+        "XRD",
+        "FIB",
+        "BSE",
+        "Optical microscopy",
+        "Mechanical testing",
+        "Microhardness",
+        "Corrosion testing (Gamry potentiostat)"
+      ]
+    },
+    {
       "group": "Programming & data",
       "items": [
         "Python",
+        "HPC (SLURM, Apptainer, Docker)",
+        "ParaView",
         "MATLAB",
+        "Git",
         "Scikit-learn",
         "TensorFlow",
-        "ParaView",
         "Origin Pro",
-        "Minitab",
-        "Git",
-        "HPC (SLURM, Apptainer, Docker)"
+        "Minitab"
       ]
     },
     {

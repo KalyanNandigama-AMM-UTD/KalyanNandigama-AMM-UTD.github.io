@@ -1,5 +1,7 @@
 // Pure render functions: content object in, HTML string out. No DOM access, so they run in Node tests.
 
+import { icon } from './icons.js';
+
 export const ROUTES = [
   { id: 'home', label: 'Home' },
   { id: 'background', label: 'Background' },
@@ -132,14 +134,50 @@ function project(pr, i) {
   </article>`;
 }
 
+function carousel(car) {
+  const imgs = arr(obj(car).images).filter((i) => safeUrl(obj(i).src));
+  if (!imgs.length) return '';
+  const n = imgs.length;
+  const slides = imgs.map((im, i) => {
+    const src = esc(safeUrl(im.src));
+    const poster = safeUrl(im.poster);
+    const media = isVideo(im.src)
+      ? `<video src="${src}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(im.alt || 'Animation')}"></video>`
+      : `<img src="${src}" alt="${esc(im.alt || '')}"${i ? ' loading="lazy"' : ''}>`;
+    return `<figure class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}"${i ? ' hidden' : ''}>${media}<figcaption>${esc(im.caption)}</figcaption></figure>`;
+  }).join('');
+  const controls = n > 1 ? `<div class="car-controls">
+      <button type="button" data-car="prev" aria-label="Previous slide">‹</button>
+      <div class="dots">${imgs.map((im, i) => `<button type="button" class="dot" data-car="go" data-i="${i}" aria-label="Slide ${i + 1}: ${esc(im.caption || im.alt)}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+      <button type="button" data-car="next" aria-label="Next slide">›</button>
+      <button type="button" class="car-toggle" data-car="toggle" aria-label="Pause slideshow">Pause</button>
+    </div>` : '<button type="button" data-car="toggle" class="car-toggle" hidden>Pause</button>';
+  return `<section class="carousel" data-carousel data-seconds="${Number(obj(car).seconds) || 10}" aria-roledescription="carousel" aria-label="Research highlights"><div class="slides">${slides}</div>${controls}</section>`;
+}
+
+/** Still picture that stands for a project: its first image, or the still of its first video. */
+function thumb(images) {
+  for (const i of arr(images)) {
+    const u = safeUrl(isVideo(obj(i).src) ? i.poster : obj(i).src);
+    if (u) return u;
+  }
+  return '';
+}
+
+function navTile(href, title, images) {
+  const t = thumb(images);
+  return `<li><a href="${esc(href)}">${t ? `<img src="${esc(t)}" alt="">` : '<span class="tile-blank" aria-hidden="true"></span>'}<span class="tile-title">${esc(title)}</span></a></li>`;
+}
+
 function research(c) {
   const r = obj(c.research);
   const projects = arr(r.projects);
   const sw = obj(r.software);
   const link = safeUrl(sw.link);
-  const toc = projects.length ? `<nav class="toc" aria-label="Projects"><ul>${projects.map((p, i) => `<li><a href="#research/${projectId(p, i)}">${esc(p.title)}</a></li>`).join('')}${sw.title ? '<li><a href="#research/software">Software</a></li>' : ''}</ul></nav>` : '';
+  const toc = projects.length ? `<nav class="toc" aria-label="Projects"><ul class="tiles">${projects.map((p, i) => navTile(`#research/${projectId(p, i)}`, p.title, p.images)).join('')}${sw.title ? navTile('#research/software', sw.title, sw.images) : ''}</ul></nav>` : '';
   const gal = obj(r.gallery);
   return `${head('Research', r.intro)}
+  ${carousel(r.carousel)}
   ${toc}
   ${arr(gal.images).length ? `<section class="prints" aria-labelledby="h-prints"><h2 id="h-prints">${esc(gal.title || 'Printed parts')}</h2>${gal.intro ? `<p>${esc(gal.intro)}</p>` : ''}<div class="gallery">${arr(gal.images).map((i) => figure(i)).join('')}</div></section>` : ''}
   ${projects.length ? projects.map((p, i) => project(p, i)).join('') : '<p>No projects listed yet.</p>'}
@@ -176,8 +214,10 @@ function publications(c) {
 
 function skills(c) {
   const g = arr(c.skills);
+  const core = arr(c.coreSkills);
   return `${head('Skills')}
-  ${g.length ? `<div class="skill-grid">${g.map((s, i) => `<section class="card" aria-labelledby="sk-${i}"><h2 id="sk-${i}">${esc(s.group)}</h2>${chips(s.items)}</section>`).join('')}</div>` : '<p>No skills listed yet.</p>'}`;
+  ${core.length ? `<section aria-labelledby="core-h"><h2 id="core-h">Core expertise</h2><ul class="core-grid">${core.map((s) => `<li>${icon(s.title)}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ul></section><h2>Tools &amp; methods</h2>` : ''}
+  ${g.length ? `<div class="skill-grid">${g.map((s, i) => `<section class="card" aria-labelledby="sk-${i}"><h2 id="sk-${i}" class="with-icon">${icon(s.group)}<span>${esc(s.group)}</span></h2>${chips(s.items)}</section>`).join('')}</div>` : '<p>No skills listed yet.</p>'}`;
 }
 
 function contact(c) {
